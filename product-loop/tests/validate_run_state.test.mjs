@@ -5,7 +5,15 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import test from "node:test";
+import nodeTest from "node:test";
+
+// PROTOCOL_SHARD="i/n" registers every n-th test; unset runs the whole suite.
+const shard = /^([1-9]\d*)\/([1-9]\d*)$/.exec(process.env.PROTOCOL_SHARD ?? "1/1");
+assert.ok(shard && Number(shard[1]) <= Number(shard[2]), "PROTOCOL_SHARD must look like 1/4");
+let testIndex = 0;
+function test(name, body) {
+  if (testIndex++ % Number(shard[2]) === Number(shard[1]) - 1) nodeTest(name, body);
+}
 
 const here = dirname(fileURLToPath(import.meta.url));
 const skillRoot = resolve(here, "..");

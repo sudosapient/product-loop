@@ -33,7 +33,7 @@
   "scripts": {
     "test": "npm run test:package && npm run test:protocol",
     "test:package": "node --test tests/*.test.mjs",
-    "test:protocol": "node product-loop/tests/validate_run_state.test.mjs",
+    "test:protocol": "node product-loop/tests/run-protocol.mjs",
     "prepublishOnly": "npm test",
     "pack:check": "npm pack --dry-run",
     "demo": "node ./bin/product-loop.mjs dashboard --project . --no-open"
